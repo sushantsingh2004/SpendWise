@@ -1,0 +1,12 @@
+# Virtual environment
+myenv/
+
+# Python temporary files
+__pycache__/
+*.pyc
+
+# Local database (your own data)
+*.db
+
+# Private settings
+.env

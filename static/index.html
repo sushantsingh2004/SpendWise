@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#4f46e5">
+    <title>SpendWise – Personal Expense Tracker</title>
+
+    <link rel="manifest" href="/static/manifest.json">
+    <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+    <link rel="stylesheet" href="/static/style.css">
+
+    <!-- "defer" runs these after the page has loaded, in this order -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4" defer></script>
+    <script src="/static/script.js" defer></script>
+</head>
+<body>
+
+    <header class="app-header">
+        <h1>SpendWise</h1>
+        <button type="button" id="install-btn" class="btn btn-light" hidden>Install App</button>
+    </header>
+
+    <!-- Success and error messages appear here -->
+    <div id="message" class="message" role="status" hidden></div>
+
+    <main class="container">
+
+        <!-- ========== DASHBOARD ========== -->
+        <section id="dashboard-view" class="view">
+            <div class="summary-cards">
+                <div class="card summary-card balance">
+                    <span>Balance</span>
+                    <strong id="balance">₹0.00</strong>
+                </div>
+                <div class="card summary-card income">
+                    <span>Total Income</span>
+                    <strong id="total-income">₹0.00</strong>
+                </div>
+                <div class="card summary-card expense">
+                    <span>Total Expenses</span>
+                    <strong id="total-expense">₹0.00</strong>
+                </div>
+            </div>
+
+            <div class="chart-grid">
+                <div class="card">
+                    <h2>Expenses by Category</h2>
+                    <div class="chart-box">
+                        <canvas id="category-chart"></canvas>
+                    </div>
+                </div>
+                <div class="card">
+                    <h2>Monthly Income vs Expenses</h2>
+                    <div class="chart-box">
+                        <canvas id="monthly-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Monthly Summary</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Month</th>
+                                <th>Income</th>
+                                <th>Expenses</th>
+                                <th>Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody id="monthly-table"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Recent Transactions</h2>
+                <ul id="recent-list" class="transaction-list"></ul>
+            </div>
+        </section>
+
+        <!-- ========== ADD / EDIT ========== -->
+        <section id="add-view" class="view">
+            <div class="card">
+                <h2 id="form-title">Add Transaction</h2>
+
+                <form id="transaction-form">
+                    <!-- Holds the ID only while editing -->
+                    <input type="hidden" id="transaction-id">
+
+                    <label for="type">Type</label>
+                    <select id="type" required>
+                        <option value="expense">Expense</option>
+                        <option value="income">Income</option>
+                    </select>
+
+                    <label for="amount">Amount (₹)</label>
+                    <input type="number" id="amount" min="0.01" max="1000000000"
+                           step="0.01" inputmode="decimal" placeholder="0.00" required>
+
+                    <label for="category">Category</label>
+                    <select id="category" required></select>
+
+                    <label for="date">Date</label>
+                    <input type="date" id="date" required>
+
+                    <label for="description">Description (optional)</label>
+                    <input type="text" id="description" maxlength="200" placeholder="e.g. Lunch">
+
+                    <button type="submit" id="save-btn" class="btn btn-primary">Save</button>
+                    <button type="button" id="cancel-btn" class="btn" hidden>Cancel</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ========== HISTORY ========== -->
+        <section id="history-view" class="view">
+            <div class="card">
+                <h2>Search and Filter</h2>
+
+                <form id="filter-form" class="filters">
+                    <label for="search">Search</label>
+                    <input type="search" id="search" maxlength="100" placeholder="Description or category">
+
+                    <label for="filter-type">Type</label>
+                    <select id="filter-type">
+                        <option value="">All types</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+
+                    <label for="filter-category">Category</label>
+                    <select id="filter-category">
+                        <option value="">All categories</option>
+                    </select>
+
+                    <label for="date-from">From</label>
+                    <input type="date" id="date-from">
+
+                    <label for="date-to">To</label>
+                    <input type="date" id="date-to">
+
+                    <button type="reset" class="btn">Clear Filters</button>
+                    <a href="/api/export/csv" class="btn btn-primary">Export All to CSV</a>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Transaction History</h2>
+                <ul id="history-list" class="transaction-list"></ul>
+            </div>
+        </section>
+
+    </main>
+
+    <nav class="bottom-nav">
+        <button type="button" class="nav-btn active" data-view="dashboard-view">Dashboard</button>
+        <button type="button" class="nav-btn" data-view="add-view">Add</button>
+        <button type="button" class="nav-btn" data-view="history-view">History</button>
+    </nav>
+
+</body>
+</html>
